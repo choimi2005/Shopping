@@ -13,6 +13,24 @@
 }
 .header a:hover{color: #eee;}
 
+.header .header-user-info{
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: rgb(249, 249, 146);
+  margin-left: 20px;
+}
+.header .logout-btn{
+  margin-top: 4px;
+  padding: 6px 12px;
+  border: 1px solid #ff9f1c;
+  border-radius: 4px;
+  background-color: transparent;
+  color: #ff9f1c;
+  cursor: pointer;
+}
+.header .logout-btn:hover{background-color: #ff9f1c; color: #333}
+
 /* 상품 목록 페이지 스타일 */
 .product-list{width: 80%; margin: 20px auto;}
 .product-list h2{margin-bottom: 20px;}
@@ -78,39 +96,34 @@
   border-radius: 8px;
 }
 
-/* 상품 추가 페이지 스타일 */
+/* 상품 등록 스타일 */
 .add-product{
   width: 400px;
-  max-width: 400px;
+  margin: 20px auto;
   padding: 20px;
   border: 1px solid #ccc;
-  border-radius: 5px;       
-  margin: 40px auto; 
+  border-radius: 5px;
 }
-
 .add-product h2{
   text-align: center;
   margin-bottom: 20px;
   color: #333;
-} 
-
+}
 .add-product form{
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
-
 .add-product label{
-  font-size: 16px;
+  font-family: 16px; 
   color: #555;
+  margin: 5px;
 }
-
 .add-product input{
   padding: 8px;
   border: 1px solid #ccc;
   border-radius: 4px;
 }
-
 .add-product button{
   padding: 10px;
   background-color: #e91e63;
@@ -119,55 +132,76 @@
   border-radius: 4px;
   cursor: pointer;
 }
+.add-product button:hover{background-color: #d81b60;}
 
-
-.sign-in{
-  width: 300px;
-  max-width: 300px;
+/* 로그인 스타일 */
+.signin{
+  width: 400px;
+  margin: 20px auto;
   padding: 20px;
   border: 1px solid #ccc;
-  border-radius: 5px;       
-  margin: 40px auto; 
-} 
-.sign-in h2{
+  border-radius: 5px;
+}
+.signin h2{
   text-align: center;
   margin-bottom: 20px;
   color: #333;
 }
-.sign-in form{
+.signin form{
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
-.sign-in label{
-  font-size: 16px;
+.signin label{
+  font-family: 16px; 
   color: #555;
+  margin: 5px;
 }
-.sign-in input{
+.signin input{
   padding: 8px;
   border: 1px solid #ccc;
   border-radius: 4px;
-} 
-
-.header-user-info{
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: rgb(249, 249, 146);
-  margin-left: 20px;
 }
-
-.header .logout-btn{
-  padding: 6px 12px;
-  background-color: #e91e63;
+.signin button{
+  padding: 10px;
+  background-color: rgb(19, 201, 19);
   color: white;
-  border: 1px solid #ff9f1c;
+  border: none;
   border-radius: 4px;
-  background-color: transparent;
   cursor: pointer;
 }
+.signin button:hover{background-color: rgb(0, 150, 0);}
 
-.header .logout-btn:hover{
-  background-color: #e91e63;
-  color: white;
-}   
+
+
+
+/* 대시보드 스타일 */
+.dashboard{
+  width: 80%;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px  ;
+}
+
+.dashboard h2{
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+
+.dashboard table{
+  width: 100%;
+  border-collapse: collapse;
+}
+.dashboard th, .dashboard td{
+  border: 1px solid #ccc;
+  padding: 12px;
+  text-align: left;
+}
+.dashboard th{
+  background-color: #f2f2f2;
+  color: #333;
+  
+} 

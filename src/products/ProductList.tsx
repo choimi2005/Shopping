@@ -6,7 +6,7 @@ import monitor from "../assets/monitor.png"
 import { Link } from "react-router-dom"
 
 // 이미지 파일 저장 타입 정의
-const imageMap: Record<string, string> = {
+export const imageMap: Record<string, string> = {
     'mouse.png': mouse,
     'keyboard.png': keyboard,
     'monitor.png': monitor,
@@ -21,8 +21,8 @@ const ProductList = () => {
             <h2>상품 목록</h2>
             <div className="card-container">
                 {products.map((product: any) => (
-                    <Link to={`/products/${product.id}`}>
-                        <div key={product.id} className="card">
+                    <Link key={product.id} to={`/products/${product.id}`}>
+                        <div className="card">
                             {/* imageMap[product.image] -> imageMap['mouse.png']*/}
                             <img 
                                 src={imageMap[product.image]}

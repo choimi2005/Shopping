@@ -8,40 +8,51 @@ import ProductInfo from './products/ProductInfo'
 import AddProduct from './products/Addproduct'
 import SignIn from './users/SignIn'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-function App() {
+import DashBoard from './users/DashBoard'
 
-  // 로그인 상태 관리
-  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false); 
+function App() {
+  //로그인 상태 관리
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
 
   //로그인한 ID 사용자 관리
+  const [userId, setUserId] = useState<string | null>(null)
 
-  const [userId, setUserId] = useState<string | null>(null); // 로그인한 사용자 ID 상태
+  //로그인한 사용자 권한 관리
+  const [userRole, setUserRole] = useState<string | null>(null);   
 
 
   //로그인 상태 핸들러
-  const handleLogin = (username : string) => {
+  const handleLogin = (username: string , role: string | null) => {
     setIsLoggedIn(true);
-    setUserId(username); // 로그인한 사용자 ID 설정 
+    setUserId(username); //로그인한 사용자 ID 저장
+    setUserRole(role);
+   
   }
 
-  // 로그아웃 상태 핸들러
+  //로그아웃 상태 핸들러
   const handleLogout = () => {
     setIsLoggedIn(false);
-    setUserId(null); // 로그아웃 시 사용자 ID 초기화
+    setUserId(null);
+    setUserRole(null);
   }
 
   return (
     <>
       <section className="app">
-        <BrowserRouter>
-          <Header isLoggedIn={isLoggedIn} onLogout={handleLogout} />
+        <BrowserRouter basename='/shopping/'>
+          <Header 
+            isLoggedIn={isLoggedIn} 
+            userId={userId}
+            userRole={userRole}
+            onLogout={handleLogout}
+          />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/products" element={<ProductList />} />
             <Route path='/products/:id' element={<ProductInfo />} />
-            <Route path='/products/add' element={<AddProduct />} />
+            <Route path='/products/add' element={<AddProduct isLoggedIn={isLoggedIn} />} />
             <Route path='/signin' element={<SignIn onLogin={handleLogin} />} />
+            <Route path ='/DashBoard' element={<DashBoard/>} /> 
           </Routes>
         </BrowserRouter>
 

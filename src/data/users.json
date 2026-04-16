@@ -1,5 +1,4 @@
 
-
 [
     {
         "id": 1,
@@ -11,13 +10,12 @@
         "id": 2,
         "username": "user1",
         "password": "user123",
-        "role": "user"      
+        "role": "user"
     },
     {
         "id": 3,
         "username": "user2",
         "password": "user123",
-        "role": "user"  
+        "role": "user"
     }
-
 ]
