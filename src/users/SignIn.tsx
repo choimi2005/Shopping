@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import users from "../data/users.json"
 
 //로그인 폼 데이터 타입 정의
@@ -94,8 +94,13 @@ const SignIn = ({onLogin}: SignProps) => {
                 </div>
                 <button type="submit">로그인</button>
             </form>
+
+            <p className="signup-link">
+                아직 계정이 없으신가요? <Link to="/signup">회원가입</Link>
+            </p>
             {/* 로그인 오류 메시지 표시 */}
-            {loginResult === 'fail' && <p>로그인 실패, 다시 시도하세요</p>}
+            {loginResult === 'fail' && <p className="error">로그인 실패, 다시 시도하세요</p>}
+
         </div>
     )
 }

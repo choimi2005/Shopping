@@ -9,6 +9,7 @@ import AddProduct from './products/Addproduct'
 import SignIn from './users/SignIn'
 import { useState } from 'react'
 import DashBoard from './users/DashBoard'
+import SignUp from './users/signUp'
 
 function App() {
   //로그인 상태 관리
@@ -53,6 +54,8 @@ function App() {
             <Route path='/products/add' element={<AddProduct isLoggedIn={isLoggedIn} />} />
             <Route path='/signin' element={<SignIn onLogin={handleLogin} />} />
             <Route path ='/DashBoard' element={<DashBoard/>} /> 
+            <Route path='/signup' element={<SignUp/>} />
+   
           </Routes>
         </BrowserRouter>
 
